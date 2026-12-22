@@ -46,7 +46,7 @@ defineEmits<{
 const urdfStore = useURDFStore()
 
 // 面板位置（居中偏右）
-const posX = ref(Math.max(40, Math.min(window.innerWidth - 360, window.innerWidth * 0.6)))
+const posX = ref(Math.max(40, Math.min(window.innerWidth - 400, window.innerWidth * 0.6)))
 const posY = ref(Math.max(40, window.innerHeight - 460))
 
 const panelStyle = computed(() => ({
@@ -84,7 +84,7 @@ function startDrag(e: MouseEvent): void {
 .fk-floating-panel {
   position: fixed;
   z-index: 2000;
-  width: 320px;
+  width: 380px;
   max-height: 420px;
   display: flex;
   flex-direction: column;
