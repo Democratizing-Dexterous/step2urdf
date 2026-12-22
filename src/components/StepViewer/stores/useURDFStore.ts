@@ -307,6 +307,24 @@ export const useURDFStore = defineStore('urdf', () => {
     }
   }
 
+  function updateJointLimits(jointId: string, patch: Partial<JointLimits>): void {
+    const joint = jointMap.value.get(jointId)
+    if (!joint) return
+    let lower = patch.lower !== undefined && Number.isFinite(patch.lower) ? patch.lower : joint.limits.lower
+    let upper = patch.upper !== undefined && Number.isFinite(patch.upper) ? patch.upper : joint.limits.upper
+    if (patch.lower !== undefined && lower > upper) {
+      upper = lower
+    } else if (patch.upper !== undefined && upper < lower) {
+      lower = upper
+    }
+    const effort = patch.effort !== undefined && Number.isFinite(patch.effort) ? patch.effort : joint.limits.effort
+    const velocity = patch.velocity !== undefined && Number.isFinite(patch.velocity) ? patch.velocity : joint.limits.velocity
+    joint.limits = { lower, upper, effort, velocity }
+    if (joint.currentValue < lower || joint.currentValue > upper) {
+      setJointValue(jointId, joint.currentValue)
+    }
+  }
+
   function setJointValue(jointId: string, value: number): void {
     const joint = jointMap.value.get(jointId)
     if (joint) {
@@ -456,6 +474,7 @@ export const useURDFStore = defineStore('urdf', () => {
     addJoint,
     removeJoint,
     updateJoint,
+    updateJointLimits,
     setJointValue,
     resetJoints,
     randomizeJoints,
